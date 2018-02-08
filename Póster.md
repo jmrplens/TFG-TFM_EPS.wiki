@@ -1,17 +1,25 @@
 En esta página se describe la plantilla del póster. El funcionamiento es similar a la plantilla del documento del TFG/TFM aunque con solo un archivo (no tiene capítulos).
 
-La clase de documento es `tikzposter` (<a href="http://osl.ugr.es/CTAN/graphics/pgf/contrib/tikzposter/tikzposter.pdf">Manual</a>). Incluye un sistema de columnas y bloques para facilitar el diseño de contenido para iniciados en LaTeX, aunque para los que tengan algunos conocimientos de TikZ (<a href="http://osl.ugr.es/CTAN/graphics/pgf/base/doc/pgfmanual.pdf">Manual</a>) pueden realizar todo el contenido libremente.
+La clase de documento es `tikzposter` (<a href="http://osl.ugr.es/CTAN/graphics/pgf/contrib/tikzposter/tikzposter.pdf">manual</a>). Incluye un sistema de columnas y bloques para facilitar el diseño de contenido para iniciados en LaTeX, aunque para los que tengan algunos conocimientos de `TikZ` (<a href="http://osl.ugr.es/CTAN/graphics/pgf/base/doc/pgfmanual.pdf">manual</a>) pueden realizar todo el contenido libremente. Existe mucha información en la red sobre TikZ que se puede aprovechar para adaptar contenidos encontrados en la web en el póster.
 
 
 ## Índice
 <!-- MarkdownTOC -->
 
+- [Carácteristicas](#car%C3%A1cteristicas)
+- [Uso](#uso)
+	- [Archivos include](#archivos-include)
 - [Ejemplos de conjuntos de estilos](#ejemplos-de-conjuntos-de-estilos)
 
 <!-- /MarkdownTOC -->
 
+## Carácteristicas
 
-### Ejemplos de conjuntos de estilos
+## Uso
+
+### Archivos include
+
+## Ejemplos de conjuntos de estilos
 
 A continuación se muestra el resultado para diferentes estilos elegidos:
 
