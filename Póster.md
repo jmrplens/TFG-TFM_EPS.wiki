@@ -8,6 +8,9 @@ La clase de documento es `tikzposter` (<a href="http://osl.ugr.es/CTAN/graphics/
 
 - [Carácteristicas](#car%C3%A1cteristicas)
 - [Uso](#uso)
+	- [Columnas y bloques](#columnas-y-bloques)
+	- [Selección de colores y estilos](#selecci%C3%B3n-de-colores-y-estilos)
+	- [Elementos gráficos](#elementos-gr%C3%A1ficos)
 	- [Archivos include](#archivos-include)
 - [Ejemplos de conjuntos de estilos](#ejemplos-de-conjuntos-de-estilos)
 
@@ -16,6 +19,17 @@ La clase de documento es `tikzposter` (<a href="http://osl.ugr.es/CTAN/graphics/
 ## Carácteristicas
 
 ## Uso
+
+### Columnas y bloques
+
+### Selección de colores y estilos
+
+### Elementos gráficos
+Se han añadido algunos comandos para añadir elementos gráficos para mostrar ejemplos de lo que se puede hacer, es posible que en un futuro se añadan más para facilitar más el trabajo.
+
+#### Flecha de caja
+
+#### Flecha superpuesta
 
 ### Archivos include
 
