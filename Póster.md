@@ -35,6 +35,7 @@ La clase de documento es `tikzposter` (<a href="http://osl.ugr.es/CTAN/graphics/
 La plantilla respeta las directrices de estilo que determina la Escuela Politécnica Superior de La Universidad de Alicante.
 
 Tiene una disposición vertical con tamaño DIN A0. Dispone de una barra superior con la información de la titulación y el trabajo, y una barra inferior con el autor y la fecha.
+
 ### Multitud de diseños predefinidos
 La plantilla incluye los colores y logotipos que cada titulación determina para los TFG y TFM. Tan solo con cambiar un número, automáticamente se modifica la información para la titulación seleccionada.
 La lista de titulaciónes prediseñadas a día de hoy (Enero 2018) son:
@@ -70,6 +71,14 @@ Donde `X` es la ID de la titulación correspondiente.
 
 
 Los cambios en la plantilla al cambiar la `ID` suceden en la barra superior, estableciendo los logotipos correspondientes, color del texto, nombre de la titulación, tipo de trabajo (máster o grado).
+
+Algunos ejemplos:
+
+<p align="center">
+	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster01.png" width="50%"></img>
+	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster02.png" width="50%"></img>
+	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster03.png" width="50%"></img>
+</p>
 
 ### Fuente de texto
 
