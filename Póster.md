@@ -77,9 +77,9 @@ Los cambios en la plantilla al cambiar la `ID` suceden en la barra superior, est
 Algunos ejemplos:
 
 <p align="center">
-	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster01.png" width="30%"></img>
-	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster02.png" width="30%"></img>
-	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster03.png" width="30%"></img>
+<a href="http://jmrplens.com/GitHub_TFGTemplate/Poster01.png">	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster01.png" width="30%"></img></a>
+<a href="http://jmrplens.com/GitHub_TFGTemplate/Poster02.png">	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster02.png" width="30%"></img></a>
+<a href="http://jmrplens.com/GitHub_TFGTemplate/Poster03.png">	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster03.png" width="30%"></img></a>
 </p>
 
 ### Fuente de texto
