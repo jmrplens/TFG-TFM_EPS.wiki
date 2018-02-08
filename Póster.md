@@ -137,7 +137,7 @@ En el mismo archivo, justo a continuación de la información del trabajo se deb
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!%%%
 																		%
-\def\IDtitulo{K} % INTRODUCE LA ID DE TU TITULACIÓN						%
+\def\IDtitulo{1} % INTRODUCE LA ID DE TU TITULACIÓN						%
 																		%
 %!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -176,18 +176,182 @@ En el archivo principal de la plantilla (`Poster_TFG-TFM_EPS_UA.tex`) se debe in
  \end{document}
 ```
 
-Donde tu contenido debe desarrollarse entre la cabecera y el pie de página.
+Donde tu contenido debe desarrollarse entre la cabecera y el pie de página. Puedes utilizar las funciones descritas en los puntos siguientes ([Columnas y bloques](#columnas-y-bloques) y [Selección de colores y estilos](#selecci%C3%B3n-de-colores-y-estilos)) o desarrollar libremente el diseño mediante <a href="http://osl.ugr.es/CTAN/graphics/pgf/base/doc/pgfmanual.pdf">TikZ</a> (<a href="https://tex.stackexchange.com/questions/tagged/tikz-pgf">consultas de TikZ en StackExchange</a>).
 
 ### Columnas y bloques
+Para generar columnas y dentro de ellas bloques que contendrán la información que desees, se utilizan los siguientes entornos y comandos:
+
+**Bloques**
+```latex 
+\block{Título}{Contenido}
+```
+En los bloques es donde, principalmente, se introduce la información que se desea mostrar. Puede contener o no un título y el contenido puede ser cualquiera (texto, ecuaciones, figuras, tablas, etc). Cuando se escribe fuera del entorno de columnas el bloque ocupa el ancho completo del póster, sino ocupará el ancho de columna definido.
+
+**Bloques internos**
+```latex
+\innerblock{Título}{Contenido}
+```
+El funcionamiento es idéntico a los bloques descritos anteriormente pero estos estan ideados para utilizarlos dentro de bloques. En el contenido de ejemplo se muestra como se utiliza y que se obtiene.
+
+**Columnas**
+```latex
+\begin{columns} % Inicio de columnas
+ 		% Primera columna que ocupa el 55% del ancho del póster. Introduce el valor que desees
+		\column{.55}
+		% Los bloques escritos bajo esta línea ocuparán el 55% del ancho del póster
+
+		% Segunda columna generada a la derecha de la anterior y ocupando un 30% del ancho del póster
+		\column{.3}
+		% Los bloques escritos bajo esta línea estaran en la columna de la derecha y ocupando un 30%
+
+\end{columns} % Fin de columnas
+```
+Las columnas permiten ubicar diferentes bloques en ellas, ajustanto automaticamente el ancho de estos al ancho de la columna. Se pueden generar tantas columnas como sean necesario, el total de ancho es el 100%, todo aquello que exceda de ese valor se saldrá del poster hacia la derecha.
+
+**Subcolumnas**
+```latex
+\begin{subcolumns}
+			% Subcolumna que ocupa el 45% de la columna actual
+	 		\subcolumn{.45}
+	 		% Los bloques escritos bajo esta línea ocuparán el 45% del ancho de la columna
+
+	 		% Subcolumna que ocupa el 50% de la columna actual
+	 		\subcolumns{.5}
+	 		% Los bloques escritos bajo esta línea ocuparán el 50% del ancho de la columna
+\end{subcolumns}
+```
+Las subcolumnas se deben generar dentro de una columna. Estas generan nuevas columnas dentro de la ya definida, por ejemplo, una columna del 50% de ancho del póster se puede dividir en varias subcolumnas que como mucho en conjunto ocuparán el 50% del ancho del póster. En el contenido de ejemplo que se incluye en la plantilla se muestra como utilizarlo y el resultado obtenido.
+
+**Notas**
+```latex
+\note[Opciones]{Contenido}
+```
+Las notas pueden ubicarse en cualquier parte del póster. Si no se incluyen opciones la nota generada se ubica en el centro del ultimo bloque definido. Algunas opciones para modificar la posición son `targetoffsetx=0cm` para mover la nota horizontalmente, `targetoffsety=0cm` para mover la nota verticalmente, `rotate=0` para rotar la nota, `angle=0,radius=0cm` para posicionar la nota respecto al centro del bloque (coordenadas polares),  `width=0cm` para definir el ancho de la nota, `innersep=.4cm` para definir el margen, `connection` genera algo similar a un bocadillo de cómic. Puedes ver dos ejemplos en el contenido de ejemplo incluido en la plantilla.
+
 
 ### Selección de colores y estilos
+Si se utilizan el entorno y los comandos de columnas y bloques se puede aprovechar una serie de opciones de estilo y colores.
+
+Se puede elegir la forma de los bloques, de los bloques internos, de las notas, del fondo, y los colores de todo.
+
+En la plantilla se muestra del siguiente modo:
+
+```latex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ESTILOS Y COLORES
+% Los colores de la cabecera y pie de página no son modificables
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%
+% Estilos de bloques
+% Definidos en estilos_poster.tex y en el propio paquete tikzposter
+%%%%%%%%%
+% Hay disponibles: 'TFGTFM', 'Default', 'Basic', 'Minimal',
+% 'Envelope', 'Corner', 'Slide', 'TornOut','Barra'
+\estilobloque{TornOut}
+
+% Estilos de los bloques internos.
+% Hay disponibles: 'TFGTFM', 'Default', 'Table', 'Basic', 'Minimal', 
+% 'Envelope', 'Corner', 'Slide', 'TornOut'
+\useinnerblockstyle{Envelope}
+
+%%%%%%%%%
+% Estilos de notas
+% Definidos en estilos_poster.tex
+%%%%%%%%%
+% Hay disponibles: 'Default', 'Corner', 'Gradiente', 'Sticky'
+\usenotestyle{Gradiente}
+
+%%%%%%%%%
+% Estilos de fondo (si se desea una imagen el comando se encuentra
+% después del comando '\begin{document}...'
+% Definidos en estilos_poster.tex
+%%%%%%%%%
+% Hay disponibles: 'TFGTFM', 'Rayos', 'Gradiente', 'GradienteInferior', 'Vacio'
+\usebackgroundstyle{Rayos}
+
+%%%%%%%%%
+% Colores individuales. (Conjuntos de colores mas abajo)
+% Depende del estilo de bloque algunos colores no se utilizan.
+% Dispones de '\colorgrado' y '\colortexto' para utilizar los colores de tu titulación
+%%%%%%%%%
+\colorlet{backgroundcolor}{\colorgrado!20!white} % Fondo general
+\colorlet{framecolor}{black}						 % Color de marco
+% Colores bloques
+\colorlet{blocktitlebgcolor}{\colorgrado}	% Fondo cabecera
+\colorlet{blocktitlefgcolor}{\colortexto}	% Texto cabecera
+\colorlet{blockbodybgcolor}{white}			% Fondo cuerpo
+\colorlet{blockbodyfgcolor}{black}			% Texto cuerpo
+% Colores de bloques internos
+\colorlet{innerblocktitlebgcolor}{white}				% Borde/Fondo título
+\colorlet{innerblocktitlefgcolor}{black}				% Texto cabecera/Borde
+\colorlet{innerblockbodybgcolor}{orange!30!white}	% Fondo cuerpo
+\colorlet{innerblockbodyfgcolor}{black}				% Texto cuerpo
+% Colores de notas
+\colorlet{notefgcolor}{black}				% Texto
+\colorlet{notebgcolor}{yellow!50!white}		% Fondo
+\colorlet{noteframecolor}{yellow}			% Borde
+
+%%%%%%%%%
+% Conjunto de colores
+% Elimina el comando si vas a utilizar colores individuales
+% Definidos en estilos_poster.tex
+%%%%%%%%%
+% Disponibles:
+% 'TFGTFM','Default','Australia','Britain','Sweden','Spain','Russia',
+% 'Denmark','Germany', 'Utah', 'Data', 'Qacolor','Elena' 
+\usecolorstyle{Germany} % Comenta esta línea si utilizas colores individuales
+```
+
+En [Ejemplos de conjuntos de estilos](#ejemplos-de-conjuntos-de-estilos) se muestran los resultados según algunas opciones elegidas.
+
+Las líneas `\colorlet{objeto}{color}` permiten configurar los colores individualmente (se debe eliminar o comentar la línea `\usecolorstyle{...}`), los colores seleccionables son:
+
+- Los estándar de LaTeX. 
+- Los propios de la titulación (`\colorgrado` es el color de la titulación y `\colortexto` es el color del texto sobre el color de la titulación)
+- Los que quieras definir mediante el comando `\definecolor{nombrecolor}{tipo}{valores}` (Para más información haz clic <a href="https://en.wikibooks.org/wiki/LaTeX/Colors#Defining_new_colors">aquí</a>)
+
+Todas estas opciones y estilos estan definidos en el archivo `estilos_poster.tex`, pueden ser modificados sin ningún problema para adaptarlos a tu trabajo.
 
 ### Elementos gráficos
-Se han añadido algunos comandos para añadir elementos gráficos para mostrar ejemplos de lo que se puede hacer, es posible que en un futuro se añadan más para facilitar más el trabajo.
+Se han agregado algunos comandos para añadir elementos gráficos para mostrar ejemplos de lo que se puede hacer, es posible que en un futuro se añadan más para facilitar más el trabajo. Se pueden editar (en `estilos_poster.tex`) o desarrollar los tuyos propios.
+
+Estos elementos se han añadido para demostrar que se puede hacer con la plantilla, son muy mejorables. En la red y en el manual TikZ hay mucha información para generar tus propios elementos y como convertirlos en comandos si quieres utilizarlos más comodamente.
+
+#### Etiqueta de bloque
+Para poder generar elementos gráficos en referencia a un bloque de forma sencilla se ha incluido el comando:
+ ```latex
+ \labelblock{nombre}
+ ```
+ donde 'nombre' es el nombre que se le quiere dar a la etiqueta. Gracias a este comando se puede dibujar cualquier cosa mediante TikZ con las coordenadas del bloque, por ejemplo, la esquina superior derecha del bloque sería 'nombre.north east'.
+
+En el contenido de ejemplo se puede ver el funcionamiento de esto y la aplicación con otros comandos descritos a continuación.
 
 #### Flecha de caja
+Es una flecha que se genera en el borde de un bloque, como una deformación de la caja, se puede utilizar tanto a la izquierda, como a la derecha y abajo (arriba no está bien diseñada). Está definida en el archivo `estilos_poster.tex`.
+
+Se utiliza del siguiente modo:
+```latex
+\flechacaja{nombre}{east}{color}
+```
+donde el primer parámetro es el nombre del bloque (generado con '\labelblock'), el segundo es la posición (east, west, south) y el tercero el color (se puede dejar vacío y utilizar el de fondo de bloque). En el contenido de ejemplo se muestra un bloque con este tipo de flecha.
 
 #### Flecha superpuesta
+Es un tipo de flecha que se genera encima del contenido, puede contener textro dentro y tener flecha en ambos extremos o en uno solo. Están definidas en el archivo `estilos_poster.tex`.
+
+Se escribe así:
+```latex
+\flechaA{0ex} % Ajuste de la posición del texto. Negativo->abajo, Positivo->arriba	
+		{white} % Color del texto
+		{Texto} % Texto dentro de la flecha
+		{blue} % Color de la flecha
+		{[shift={(0cm,0cm)}]nombre.north east} % Inicio: Posición respecto a un bloque más desfase
+		{bend left=0} % Parámetros de la recta entre los dos puntos
+		{[shift={(0cm,0cm)}]nombre2.north west} % Inicio: Posición respecto a un bloque más desfase
+```
+El primer parámetro sirve para ajustar el texto por si segun la posición y forma de la curva el texto no se encuentra centrado. El segundo parámetro define el color del texto contenido en la flecha. El tercero es el texto, que puede estar vacío si no se quiere incluir texto. El cuarto es el color de la flecha. El quinto es la posición de inicio de la flecha. El sexto son parámetros de la recta, por ejemplo 'bend left=30' doblará el recorrido de la flecha 30 grados hacia la izquierda. Y el septimo parámetro determina el punto final de la flecha.
+
+La flecha con punta de flecha en ambos extremos es `\flechaA...` mientra que la que tiene punta de flecha en solo el extremo final es `\flechaB...`.
 
 ### Archivos 'include'
 Los archivos de la carpeta 'include' son los que configuran la plantilla y por ello no deben ser modificados a no ser que sepas lo que haces.
@@ -255,10 +419,10 @@ A continuación se muestra el resultado para diferentes estilos elegidos:
 
 | Tipo | Estilos           | Resultado |
 |------|-------------------|-----------|
-| `1`  | `\estilobloque{Envelope}`<br>`\useinnerblockstyle{Default}`<br>`\usenotestyle{Default}`<br>`\usebackgroundstyle{GradienteInferior}`<br>`\usecolorstyle{Elena}` | <p align="center"><img src="http://jmrplens.com/GitHub_TFGTemplate/Poster1.png" width="50%"></img></p>|
-| `2`  | `\estilobloque{TFGTFM}`<br>`\useinnerblockstyle{Basic}`<br>`\usenotestyle{Sticky}`<br>`\usebackgroundstyle{TFGTFM}`<br>`\usecolorstyle{Britain}` | <p align="center"><img src="http://jmrplens.com/GitHub_TFGTemplate/Poster2.png" width="50%"></img></p>|
-| `3`  | `\estilobloque{Barra}`<br>`\useinnerblockstyle{Envelope}`<br>`\usenotestyle{Gradiente}`<br>`\usebackgroundstyle{Vacio}`<br>`\usecolorstyle{Qacolor}` | <p align="center"><img src="http://jmrplens.com/GitHub_TFGTemplate/Poster3.png" width="50%"></img></p>|
-| `4`  | `\estilobloque{TornOut}`<br>`\useinnerblockstyle{TFGTFM}`<br>`\usenotestyle{Gradiente}`<br>`\usebackgroundstyle{Rayos}`<br>`\usecolorstyle{Germany}` | <p align="center"><img src="http://jmrplens.com/GitHub_TFGTemplate/Poster4.png" width="50%"></img></p>|
+| `1`  | `\estilobloque{Envelope}`<br>`\useinnerblockstyle{Default}`<br>`\usenotestyle{Default}`<br>`\usebackgroundstyle{GradienteInferior}`<br>`\usecolorstyle{Elena}` | <p align="center"><a href="http://jmrplens.com/GitHub_TFGTemplate/Poster1.png" > <img src="http://jmrplens.com/GitHub_TFGTemplate/Poster1.png" width="50%"></img></a> </p>|
+| `2`  | `\estilobloque{TFGTFM}`<br>`\useinnerblockstyle{Basic}`<br>`\usenotestyle{Sticky}`<br>`\usebackgroundstyle{TFGTFM}`<br>`\usecolorstyle{Britain}` | <p align="center"><a href="http://jmrplens.com/GitHub_TFGTemplate/Poster2.png" > <img src="http://jmrplens.com/GitHub_TFGTemplate/Poster2.png" width="50%"></img></a></p>|
+| `3`  | `\estilobloque{Barra}`<br>`\useinnerblockstyle{Envelope}`<br>`\usenotestyle{Gradiente}`<br>`\usebackgroundstyle{Vacio}`<br>`\usecolorstyle{Qacolor}` | <p align="center"><a href="http://jmrplens.com/GitHub_TFGTemplate/Poster3.png" > <img src="http://jmrplens.com/GitHub_TFGTemplate/Poster3.png" width="50%"></img></a></p>|
+| `4`  | `\estilobloque{TornOut}`<br>`\useinnerblockstyle{TFGTFM}`<br>`\usenotestyle{Gradiente}`<br>`\usebackgroundstyle{Rayos}`<br>`\usecolorstyle{Germany}` | <p align="center"><a href="http://jmrplens.com/GitHub_TFGTemplate/Poster4.png" > <img src="http://jmrplens.com/GitHub_TFGTemplate/Poster4.png" width="50%"></img></a></p>|
 
 ## Control de errores
 Se han tenido en cuenta varias situaciones que podrían ser problemáticas para el diseño del documento, como:
