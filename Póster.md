@@ -14,10 +14,11 @@ La clase de documento es `tikzposter` (<a href="http://osl.ugr.es/CTAN/graphics/
 - [Uso](#uso)
 	- [Introduce la información del trabajo](#introduce-la-informaci%C3%B3n-del-trabajo)
 	- [Selecciona tu titulación](#selecciona-tu-titulaci%C3%B3n)
+	- [Contenido](#contenido)
 	- [Columnas y bloques](#columnas-y-bloques)
 	- [Selección de colores y estilos](#selecci%C3%B3n-de-colores-y-estilos)
 	- [Elementos gráficos](#elementos-gr%C3%A1ficos)
-	- [Archivos include](#archivos-include)
+	- [Archivos 'include'](#archivos-include)
 - [Aspectos avanzados](#aspectos-avanzados)
 	- [Formato del documento](#formato-del-documento)
 	- [Idioma del documento](#idioma-del-documento)
@@ -176,8 +177,6 @@ Se han añadido algunos comandos para añadir elementos gráficos para mostrar e
 #### Flecha de caja
 
 #### Flecha superpuesta
-
-### Archivos include
 
 ### Archivos 'include'
 Los archivos de la carpeta 'include' son los que configuran la plantilla y por ello no deben ser modificados a no ser que sepas lo que haces.
