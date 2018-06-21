@@ -80,6 +80,10 @@ Algunos ejemplos:
 <a href="http://jmrplens.com/GitHub_TFGTemplate/Poster03.png">	<img src="http://jmrplens.com/GitHub_TFGTemplate/Poster03.png" width="30%"></img></a>
 </p>
 
+**Ejemplo real utilizando la plantilla para dibujo libre TikZ:**
+ 
+<a href="http://jmrplens.com/GitHub_TFGTemplate/poster-real.png">	<img src="http://jmrplens.com/GitHub_TFGTemplate/poster-real-min.png" width="30%"></img></a>
+
 ### Fuente de texto
 
 La fuente general para el documento es _Kurier_ y para las ecuaciones se utiliza el paquete `mathpazo` que es similar a _Palatino_. La fuente para barra superior e inferior es _Helvetica_.
