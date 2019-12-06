@@ -49,7 +49,7 @@ La lista de titulaciónes prediseñadas a día de hoy (Enero 2018) son:
 | `5`  | Grado en Ingerniería Multimedia  |
 | `6` | Grado en Arquitectura Técnica  |
 | `7`  | Grado en Arquitectura  |
-| `8` | Grado en Ingeniería Robótica (falta definir color y logo)  |
+| `8` | Grado en Ingeniería Robótica |
 | `A`  | Máster Universitario en Telecomunicación  |
 | `B` | Máster Universitario en Ingeniería de Caminos, Canales y Puentes  |
 | `C`  | Máster Universitario en Gestión de la Edificación  |
@@ -61,6 +61,7 @@ La lista de titulaciónes prediseñadas a día de hoy (Enero 2018) son:
 | `I`  | Máster Universitario en Gestión Sostenible y Tecnologías del Agua  |
 | `J` | Máster Universitario en Desarrollo de Software para Dispositivos Móviles  |
 | `K`  | Máster Universitario en Ingeniería Química  |
+| `L`  | Máster Universitario en Ciberseguridad  |
 
 El lugar donde indicar la `ID` de la titulación es en el archivo principal `TFG-TFM_EPS_UA.tex`, en la siguiente línea:
 
